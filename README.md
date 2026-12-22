@@ -1,6 +1,6 @@
 # eugene-erg/assert-countries
 
-Rules of [eugene-erg/assert](https://github.com/EugeneErg/Assert) that depend on a country: phone numbers, by Google's libphonenumber, and postal codes of 181 countries and territories.
+Rules of [eugene-erg/assert](https://github.com/EugeneErg/Assert) that depend on a country: phone numbers, by Google's libphonenumber, postal codes of 181 countries and territories, and national numbers: of Russia so far.
 
 ```bash
 composer require eugene-erg/assert-countries
@@ -51,6 +51,29 @@ The codes of the violations are `phone` and `postalCode`. A country that is a mi
 - The form of the code, not whether it is in use. Letters of any case.
 - A country that has no postal codes, or whose codes are not known here, takes any string: a code that is right must not be refused.
 - The patterns are the [address data of Google](https://github.com/google/libaddressinput) (CC BY 4.0), as [commerceguys/addressing](https://github.com/commerceguys/addressing) keeps them.
+
+## National numbers
+
+By their check digits: a slip of the hand is caught; whether the number is given to somebody only its register tells.
+
+### Russia
+
+```php
+use EugeneErg\AssertCountries\Attributes\Russia\{Inn, Ogrn, Snils};
+use EugeneErg\AssertCountries\Russia;
+use EugeneErg\AssertCountries\Russia\Holder;
+
+#[Inn] public string $inn,                               // ИНН: 10 digits of an organization or 12 of a person
+#[Inn(Holder::Organization)] public string $supplier,    // only an organization
+#[Ogrn] public string $ogrn,                             // ОГРН, 13 digits, or ОГРНИП, 15
+#[Snils] public string $snils,                           // СНИЛС: "112-233-445 95" or 11 digits
+
+Russia::inn(Assert::ref('inn'), Holder::Person);         // and as rules
+```
+
+The codes of the violations are `inn`, `ogrn` and `snils`. The numbers are strings: an INN may begin with a zero.
+
+A country you need is welcome as an issue, with a link to how its number is checked.
 
 ## Development
 

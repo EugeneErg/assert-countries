@@ -6,7 +6,6 @@ namespace EugeneErg\AssertCountries;
 
 use Closure;
 use EugeneErg\Assert\Assert;
-use EugeneErg\Assert\Expressions\Expression;
 use EugeneErg\Assert\Expressions\Literal;
 use EugeneErg\Assert\Expressions\Operands;
 use EugeneErg\Assert\Message;
@@ -82,13 +81,11 @@ final class Countries
      */
     private static function rule(string $code, mixed $subject, mixed $country, Closure $hasCountry, Closure $test, string $expectation, array $options = []): Predicate
     {
-        $guards = [
-            'value' => static fn(mixed $value): ?Message => \is_string($value) ? null : new Message('be of type {expected}, {given} given', ['expected' => 'string', 'given' => get_debug_type($value)]),
-        ];
-        $operands = ['value' => self::expression($subject)];
+        $guards = ['value' => Subject::isString()];
+        $operands = ['value' => Subject::expression($subject)];
 
         if ($country !== null) {
-            $operands['country'] = self::expression($country);
+            $operands['country'] = Subject::expression($country);
             $isCountry = static fn(mixed $country): bool => \is_string($country) && $hasCountry($country);
             $guards['country'] = static fn(mixed $country): ?Message => $isCountry($country) ? null : new Message('be a country code (ISO 3166-1 alpha-2)');
 
@@ -106,10 +103,5 @@ final class Countries
             $guards,
             $options,
         );
-    }
-
-    private static function expression(mixed $value): Expression
-    {
-        return $value instanceof Expression ? $value : new Literal($value);
     }
 }

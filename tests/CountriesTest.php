@@ -13,6 +13,7 @@ use EugeneErg\AssertCountries\Countries;
 use EugeneErg\AssertCountries\Phone\Numbers;
 use EugeneErg\AssertCountries\Postal\Codes;
 use EugeneErg\AssertCountries\Postal\Patterns;
+use EugeneErg\AssertCountries\Subject;
 use EugeneErg\AssertCountries\Tests\Fixtures\Address;
 use InvalidArgumentException;
 use libphonenumber\PhoneNumberFormat;
@@ -29,6 +30,7 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(PostalCode::class)]
 #[CoversClass(Numbers::class)]
 #[CoversClass(Codes::class)]
+#[CoversClass(Subject::class)]
 final class CountriesTest extends TestCase
 {
     #[DataProvider('providePhoneCases')]
