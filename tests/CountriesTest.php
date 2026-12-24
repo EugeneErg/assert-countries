@@ -7,6 +7,7 @@ namespace EugeneErg\AssertCountries\Tests;
 use EugeneErg\AssertCountries\Attributes\Russia\Snils;
 use EugeneErg\AssertCountries\Attributes\Russia\Ogrn;
 use EugeneErg\AssertCountries\Attributes\Russia\Inn;
+use ReflectionException;
 use ReflectionFunction;
 use EugeneErg\Assert\Attributes\Constraint;
 use EugeneErg\Assert\Assert;
@@ -25,6 +26,7 @@ use libphonenumber\PhoneNumberFormat;
 use libphonenumber\PhoneNumberUtil;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -36,6 +38,9 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(Numbers::class)]
 #[CoversClass(Codes::class)]
 #[CoversClass(Subject::class)]
+#[UsesClass(Inn::class)]
+#[UsesClass(Ogrn::class)]
+#[UsesClass(Snils::class)]
 final class CountriesTest extends TestCase
 {
     #[DataProvider('providePhoneCases')]
@@ -275,6 +280,8 @@ final class CountriesTest extends TestCase
 
     /**
      * A plain parameter, of a constructor or of a method that reads a value, has rules too.
+     *
+     * @throws ReflectionException
      */
     public function testTheAttributesOnAParameter(): void
     {
