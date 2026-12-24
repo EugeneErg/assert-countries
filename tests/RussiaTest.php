@@ -10,6 +10,8 @@ use EugeneErg\Assert\Violation;
 use EugeneErg\AssertCountries\Attributes\Russia\Inn;
 use EugeneErg\AssertCountries\Attributes\Russia\Ogrn;
 use EugeneErg\AssertCountries\Attributes\Russia\Snils;
+use EugeneErg\AssertCountries\Digits;
+use EugeneErg\AssertCountries\NumberRule;
 use EugeneErg\AssertCountries\Russia;
 use EugeneErg\AssertCountries\Russia\Holder;
 use EugeneErg\AssertCountries\Russia\Numbers;
@@ -17,6 +19,7 @@ use EugeneErg\AssertCountries\Subject;
 use EugeneErg\AssertCountries\Tests\Fixtures\Contractor;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -28,6 +31,8 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(Inn::class)]
 #[CoversClass(Ogrn::class)]
 #[CoversClass(Snils::class)]
+#[UsesClass(Digits::class)]
+#[UsesClass(NumberRule::class)]
 final class RussiaTest extends TestCase
 {
     #[DataProvider('provideInnCases')]

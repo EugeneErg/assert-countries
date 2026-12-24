@@ -13,7 +13,7 @@
         "@default": true,
         // digits of a string are counted the same with the cast and without: it is for PHPStan
         "CastInt": {
-            "ignore": ["EugeneErg\\AssertCountries\\Russia\\Numbers::sum", "EugeneErg\\AssertCountries\\Russia\\Numbers::isRest"]
+            "ignore": ["EugeneErg\\AssertCountries\\*\\Numbers::*"]
         }
     },
     "minMsi": 100,
