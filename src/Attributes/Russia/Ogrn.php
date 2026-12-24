@@ -15,7 +15,7 @@ use Override;
 /**
  * An OGRN (ОГРН) or an OGRNIP (ОГРНИП): {@see Russia::ogrn()}.
  */
-#[Attribute(Attribute::TARGET_PROPERTY | Attribute::IS_REPEATABLE)]
+#[Attribute(Attribute::TARGET_PROPERTY | Attribute::TARGET_PARAMETER | Attribute::IS_REPEATABLE)]
 final readonly class Ogrn extends Constraint
 {
     public function __construct(private ?Holder $holder = null) {}

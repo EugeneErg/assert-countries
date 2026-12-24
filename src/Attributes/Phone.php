@@ -19,7 +19,7 @@ use Override;
  *     #[Phone('RU', mobile: true)]              // "8 912 345-67-89" too
  *     #[Phone(new A\Field('country'))]          // of the country in $country
  */
-#[Attribute(Attribute::TARGET_PROPERTY | Attribute::IS_REPEATABLE)]
+#[Attribute(Attribute::TARGET_PROPERTY | Attribute::TARGET_PARAMETER | Attribute::IS_REPEATABLE)]
 final readonly class Phone extends Constraint
 {
     public function __construct(private Field|string|null $country = null, private bool $mobile = false) {}

@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 namespace EugeneErg\AssertCountries\Tests;
 
+use EugeneErg\AssertCountries\Attributes\Russia\Snils;
+use EugeneErg\AssertCountries\Attributes\Russia\Ogrn;
+use EugeneErg\AssertCountries\Attributes\Russia\Inn;
+use ReflectionFunction;
+use EugeneErg\Assert\Attributes\Constraint;
 use EugeneErg\Assert\Assert;
 use EugeneErg\Assert\ValidationException;
 use EugeneErg\Assert\Violation;
@@ -266,5 +271,19 @@ final class CountriesTest extends TestCase
     private static function messages(array $violations): array
     {
         return array_map(static fn(Violation $violation): string => $violation->message, $violations);
+    }
+
+    /**
+     * A plain parameter, of a constructor or of a method that reads a value, has rules too.
+     */
+    public function testTheAttributesOnAParameter(): void
+    {
+        $function = new ReflectionFunction(static fn(#[Phone] string $phone, #[PostalCode('DE')] string $code, #[Inn] string $inn, #[Ogrn] string $ogrn, #[Snils] string $snils): bool => true);
+
+        foreach ($function->getParameters() as $parameter) {
+            foreach ($parameter->getAttributes() as $attribute) {
+                self::assertInstanceOf(Constraint::class, $attribute->newInstance());
+            }
+        }
     }
 }
