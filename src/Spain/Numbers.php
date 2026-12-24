@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace EugeneErg\AssertCountries\Spain;
 
+use EugeneErg\AssertCountries\Digits;
+
 /**
  * Numbers of Spain by their control characters.
  *
@@ -16,9 +18,6 @@ final class Numbers
     private const string PERSON = 'TRWAGMYFPDXBNJZSQVHLCKE';
 
     private const string ENTITY = 'JABCDEFGHI';
-
-    /** the digits of twice a digit, added: of 7 it is 14, and 5 */
-    private const string DOUBLED = '0246813579';
 
     /**
      * Of a person: 8 digits of a DNI, or a letter and 7, and a letter. Of an entity: the letter of its form, 7 digits
@@ -40,7 +39,7 @@ final class Numbers
         }
 
         [, $form, $digits, $control] = $parts;
-        $check = self::check($digits);
+        $check = (10 - Digits::luhn($digits . '0') % 10) % 10;
 
         return match (true) {
             str_contains('ABEH', $form) => $control === (string) $check,
@@ -48,21 +47,5 @@ final class Numbers
             // a digit; of an entity that came from abroad before 2008, a letter
             default => $control === (string) $check || $control === self::ENTITY[$check],
         };
-    }
-
-    /**
-     * As of a card of a bank: every other digit from the first is doubled, and the digits of what comes are added.
-     *
-     * @return int<0, 9>
-     */
-    private static function check(string $digits): int
-    {
-        $sum = 0;
-
-        foreach (str_split($digits) as $place => $digit) {
-            $sum += $place % 2 === 1 ? (int) $digit : (int) self::DOUBLED[(int) $digit];
-        }
-
-        return (10 - $sum % 10) % 10;
     }
 }

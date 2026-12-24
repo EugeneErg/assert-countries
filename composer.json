@@ -1,6 +1,6 @@
 {
     "name": "eugene-erg/assert-countries",
-    "description": "Phone numbers, postal codes and national IDs by country for eugene-erg/assert",
+    "description": "Phone numbers, postal codes, VAT numbers and national IDs by country for eugene-erg/assert",
     "type": "library",
     "homepage": "https://eugeneerg.github.io/docs/assert/packages/countries",
     "license": "MIT",
@@ -16,6 +16,8 @@
         "phone number",
         "postal code",
         "zip code",
+        "vat number",
+        "vies",
         "libphonenumber"
     ],
     "require": {

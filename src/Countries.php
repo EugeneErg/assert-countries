@@ -12,6 +12,7 @@ use EugeneErg\Assert\Message;
 use EugeneErg\Assert\Rules\Predicate;
 use EugeneErg\AssertCountries\Phone\Numbers;
 use EugeneErg\AssertCountries\Postal\Codes;
+use EugeneErg\AssertCountries\Vat\Numbers as VatNumbers;
 use InvalidArgumentException;
 
 /**
@@ -69,6 +70,29 @@ final class Countries
             Codes::hasCountry(...),
             static fn(string $value, ?string $country): bool => Codes::isValid($value, (string) $country),
             'be a postal code of {country}',
+        );
+    }
+
+    /**
+     * A VAT number of the European Union, or of Northern Ireland ("XI"), by its check digits: whether it is in use only
+     * VIES tells. Without a country, with the prefix, "DE136695976"; with one, with the prefix or without. Spaces, dots
+     * and hyphens may stand between the characters.
+     *
+     * Of a country outside of the Union any string passes: its numbers are not known here.
+     *
+     * @param mixed $country a code or a reference to one; null for a number of any country of the Union
+     *
+     * @throws InvalidArgumentException for a code of no country
+     */
+    public static function vatNumber(mixed $subject, mixed $country = null): Predicate
+    {
+        return self::rule(
+            'vatNumber',
+            $subject,
+            $country,
+            VatNumbers::hasCountry(...),
+            VatNumbers::isValid(...),
+            $country === null ? 'be a VAT number with the prefix of its country' : 'be a VAT number of {country}',
         );
     }
 
