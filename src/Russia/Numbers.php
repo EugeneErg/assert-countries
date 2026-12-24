@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace EugeneErg\AssertCountries\Russia;
 
+use EugeneErg\AssertCountries\Digits;
+
 /**
  * Numbers of Russia by their check digits.
  *
@@ -45,7 +47,7 @@ final class Numbers
         $number = substr($digits, 0, 9);
 
         return strcmp($number, self::UNCHECKED) > 0
-            ? self::sum($number, self::SNILS) % 101 % 100 === (int) substr($digits, 9)
+            ? Digits::sum($number, self::SNILS) % 101 % 100 === (int) substr($digits, 9)
             : $number !== '000000000';
     }
 
@@ -75,22 +77,6 @@ final class Numbers
      */
     private static function isInnDigit(string $inn, int $place): bool
     {
-        return self::sum($inn, \array_slice(self::INN, -$place)) % 11 % 10 === (int) ($inn[$place] ?? '');
-    }
-
-    /**
-     * The first digits, each by its weight.
-     *
-     * @param list<int> $weights
-     */
-    private static function sum(string $digits, array $weights): int
-    {
-        $sum = 0;
-
-        foreach ($weights as $index => $weight) {
-            $sum += $weight * (int) ($digits[$index] ?? '');
-        }
-
-        return $sum;
+        return Digits::sum($inn, \array_slice(self::INN, -$place)) % 11 % 10 === (int) ($inn[$place] ?? '');
     }
 }
