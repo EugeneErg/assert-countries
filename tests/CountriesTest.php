@@ -4,6 +4,12 @@ declare(strict_types=1);
 
 namespace EugeneErg\AssertCountries\Tests;
 
+use EugeneErg\AssertCountries\Attributes\Russia\Snils;
+use EugeneErg\AssertCountries\Attributes\Russia\Ogrn;
+use EugeneErg\AssertCountries\Attributes\Russia\Inn;
+use ReflectionException;
+use ReflectionFunction;
+use EugeneErg\Assert\Attributes\Constraint;
 use EugeneErg\Assert\Assert;
 use EugeneErg\Assert\ValidationException;
 use EugeneErg\Assert\Violation;
@@ -20,6 +26,7 @@ use libphonenumber\PhoneNumberFormat;
 use libphonenumber\PhoneNumberUtil;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -31,6 +38,9 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(Numbers::class)]
 #[CoversClass(Codes::class)]
 #[CoversClass(Subject::class)]
+#[UsesClass(Inn::class)]
+#[UsesClass(Ogrn::class)]
+#[UsesClass(Snils::class)]
 final class CountriesTest extends TestCase
 {
     #[DataProvider('providePhoneCases')]
@@ -266,5 +276,21 @@ final class CountriesTest extends TestCase
     private static function messages(array $violations): array
     {
         return array_map(static fn(Violation $violation): string => $violation->message, $violations);
+    }
+
+    /**
+     * A plain parameter, of a constructor or of a method that reads a value, has rules too.
+     *
+     * @throws ReflectionException
+     */
+    public function testTheAttributesOnAParameter(): void
+    {
+        $function = new ReflectionFunction(static fn(#[Phone] string $phone, #[PostalCode('DE')] string $code, #[Inn] string $inn, #[Ogrn] string $ogrn, #[Snils] string $snils): bool => true);
+
+        foreach ($function->getParameters() as $parameter) {
+            foreach ($parameter->getAttributes() as $attribute) {
+                self::assertInstanceOf(Constraint::class, $attribute->newInstance());
+            }
+        }
     }
 }

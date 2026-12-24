@@ -14,7 +14,7 @@ use Override;
 /**
  * A SNILS (СНИЛС): {@see Russia::snils()}.
  */
-#[Attribute(Attribute::TARGET_PROPERTY | Attribute::IS_REPEATABLE)]
+#[Attribute(Attribute::TARGET_PROPERTY | Attribute::TARGET_PARAMETER | Attribute::IS_REPEATABLE)]
 final readonly class Snils extends Constraint
 {
     #[Override]

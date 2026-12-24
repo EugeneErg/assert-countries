@@ -15,7 +15,7 @@ use Override;
 /**
  * An INN (ИНН): {@see Russia::inn()}.
  */
-#[Attribute(Attribute::TARGET_PROPERTY | Attribute::IS_REPEATABLE)]
+#[Attribute(Attribute::TARGET_PROPERTY | Attribute::TARGET_PARAMETER | Attribute::IS_REPEATABLE)]
 final readonly class Inn extends Constraint
 {
     public function __construct(private ?Holder $holder = null) {}

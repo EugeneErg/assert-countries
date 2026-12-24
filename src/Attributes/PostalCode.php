@@ -18,7 +18,7 @@ use Override;
  *     #[PostalCode('RU')]
  *     #[PostalCode(new A\Field('country'))]     // of the country in $country
  */
-#[Attribute(Attribute::TARGET_PROPERTY | Attribute::IS_REPEATABLE)]
+#[Attribute(Attribute::TARGET_PROPERTY | Attribute::TARGET_PARAMETER | Attribute::IS_REPEATABLE)]
 final readonly class PostalCode extends Constraint
 {
     public function __construct(private Field|string $country) {}
