@@ -1,6 +1,6 @@
 # eugene-erg/assert-countries
 
-Rules of [eugene-erg/assert](https://github.com/EugeneErg/Assert) that depend on a country: phone numbers, by Google's libphonenumber, postal codes of 181 countries and territories, and national numbers of Brazil, Finland, the Netherlands, Poland, Portugal, Russia and Spain.
+Rules of [eugene-erg/assert](https://github.com/EugeneErg/Assert) that depend on a country: phone numbers, by Google's libphonenumber, postal codes of 181 countries and territories, VAT numbers of the European Union, and national numbers of Brazil, Finland, the Netherlands, Poland, Portugal, Russia and Spain.
 
 ```bash
 composer require eugene-erg/assert-countries
@@ -51,6 +51,23 @@ The codes of the violations are `phone` and `postalCode`. A country that is a mi
 - The form of the code, not whether it is in use. Letters of any case.
 - A country that has no postal codes, or whose codes are not known here, takes any string: a code that is right must not be refused.
 - The patterns are the [address data of Google](https://github.com/google/libaddressinput) (CC BY 4.0), as [commerceguys/addressing](https://github.com/commerceguys/addressing) keeps them.
+
+## VAT numbers
+
+```php
+use EugeneErg\AssertCountries\Attributes\VatNumber;
+
+#[VatNumber] public string $vat,                               // of any country of the EU, with the prefix: "DE136695976"
+#[VatNumber(new A\Field('country'))] public string $vat,        // of the country in $country: "136695976" too
+
+Countries::vatNumber(Assert::ref('vat'), 'AT');                // and as a rule; the code of the violation is `vatNumber`
+```
+
+- The 27 countries of the European Union and Northern Ireland (`XI`), by the form and the check digits, with no request to anybody. Whether the number is in use only [VIES](https://ec.europa.eu/taxation_customs/vies/) tells: ask it before an invoice with no VAT.
+- Spaces, dots and hyphens may stand between the characters, `BE 0776.091.951`; letters are capital. The value stays as it was sent: VIES wants it without them.
+- The country is a code of ISO, `GR` for Greece, while its numbers begin with `EL`.
+- Of a country outside of the Union any string passes, so one form takes buyers from everywhere.
+- Most rules are those published by the [ministry of finance of Austria](https://www.bmf.gv.at/) with the consent of the countries. Bulgaria, Croatia, Cyprus, the Czech Republic, France, Greece, Latvia, Malta, Romania and Spain gave none: theirs are the rules in common use. For a person of Latvia the check digit is not checked, as nobody confirms how it is made.
 
 ## National numbers
 

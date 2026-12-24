@@ -11,6 +11,9 @@ namespace EugeneErg\AssertCountries;
  */
 final class Digits
 {
+    /** the digits of twice a digit, added: of 7 it is 14, and 5 */
+    private const string DOUBLED = '0246813579';
+
     private function __construct() {}
 
     /**
@@ -34,6 +37,21 @@ final class Digits
 
         foreach ($weights as $index => $weight) {
             $sum += $weight * (\ord($characters[$index] ?? '0') - 48);
+        }
+
+        return $sum;
+    }
+
+    /**
+     * The sum of Luhn: from the right every other digit is doubled, the second first, and the digits of what comes are
+     * added.
+     */
+    public static function luhn(string $digits): int
+    {
+        $sum = 0;
+
+        foreach (str_split(strrev($digits)) as $place => $digit) {
+            $sum += (int) ($place % 2 === 0 ? $digit : self::DOUBLED[(int) $digit]);
         }
 
         return $sum;
