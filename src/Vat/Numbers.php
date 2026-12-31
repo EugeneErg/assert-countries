@@ -182,7 +182,7 @@ final class Numbers
         ];
 
         // of a citizen: to the month 20 is added in 18xx and 40 in 20xx
-        if (self::isDay((int) substr($number, 2, 2) % 20, $number)) {
+        if (self::isBirth($number, [0 => '19', 20 => '18', 40 => '20'])) {
             $checks[] = Digits::sum($number, [2, 4, 8, 5, 10, 9, 7, 3, 6]) % 11 % 10;
         }
 
@@ -222,7 +222,8 @@ final class Numbers
 
         // to the month 50 is added for a woman, and 20 when the numbers of a day are over
         return self::has('\d{10}|(?:[0-4]\d|5[0-3])\d{7}', $number)
-            && self::isDay((int) substr($number, 2, 2) % 50 % 20, $number)
+            // 1980 is as 2080: only 1900 and 2000 differ, and those of 1900 have 9 digits
+            && self::isBirth($number, array_fill_keys([0, 20, 50, 70], \strlen($number) === 9 ? '19' : '20'))
             // those of before 1954 have 9 digits and no check
             && (\strlen($number) === 9 || (int) substr($number, 0, 9) % 11 % 10 === $check);
     }
@@ -304,7 +305,12 @@ final class Numbers
             self::has('[4-9]\d{10}', $number) => Digits::sum($number, [9, 1, 4, 8, 3, 10, 2, 5, 7, 6, 1]) % 11 === 3,
             self::has('3[2-9]\d{9}', $number) => true,
             // of the day, the month, the year and the century
-            default => self::has('[0-3]\d{5}[0-2]\d{4}', $number) && checkdate((int) substr($number, 2, 2), (int) substr($number, 0, 2), 2000),
+            default => self::has('[0-3]\d{5}[0-2]\d{4}', $number)
+                && checkdate((int) substr($number, 2, 2), (int) substr($number, 0, 2), (int) (match ($number[6]) {
+                    '0' => '18',
+                    '1' => '19',
+                    default => '20',
+                } . substr($number, 4, 2))),
         };
     }
 
@@ -354,10 +360,18 @@ final class Numbers
     }
 
     /**
-     * Whether the month has such a day; it is the third pair of digits. The year is any: a leap one is taken.
+     * Whether the number begins with a day of the calendar: the year, the month and the day, two digits each.
+     *
+     * @param array<int, string> $centuries what may be added to the month, and the first two digits of the year it tells
      */
-    private static function isDay(int $month, string $number): bool
+    private static function isBirth(string $number, array $centuries): bool
     {
-        return checkdate($month, (int) substr($number, 4, 2), 2000);
+        foreach ($centuries as $added => $century) {
+            if (checkdate((int) substr($number, 2, 2) - $added, (int) substr($number, 4, 2), (int) ($century . substr($number, 0, 2)))) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }
