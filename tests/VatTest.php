@@ -196,7 +196,7 @@ final class VatTest extends TestCase
 
         yield 'Latvia, from 31' => ['LV31130012345', false];
 
-        yield 'Latvia, a day' => ['LV29020012345', true];
+        yield 'Latvia, a day' => ['LV28020012345', true];
 
         yield 'Latvia, no such day' => ['LV30020012345', false];
 
@@ -224,7 +224,7 @@ final class VatTest extends TestCase
 
         yield 'the Czech Republic, a wrong check' => ['CZ8002291232', false];
 
-        yield 'the Czech Republic, 1953' => ['CZ530229123', true];
+        yield 'the Czech Republic, 1953' => ['CZ530228123', true];
 
         yield 'the Czech Republic, 1954 with 9 digits' => ['CZ540229123', false];
 
@@ -247,6 +247,56 @@ final class VatTest extends TestCase
         yield 'Bulgaria, a citizen, month 33' => ['BG8033290002', false];
 
         yield 'Bulgaria, no such day' => ['BG8002300001', false];
+
+        yield 'Bulgaria, a citizen, month 01' => ['BG8001150000', true];
+
+        yield 'Bulgaria, a citizen, month 12' => ['BG8012150001', true];
+
+        yield 'Bulgaria, a citizen, month 21' => ['BG8021150004', true];
+
+        yield 'Bulgaria, a citizen, month 32' => ['BG8032150006', true];
+
+        yield 'Bulgaria, a citizen, month 41' => ['BG8041150009', true];
+
+        yield 'Bulgaria, a citizen, month 52' => ['BG8052150000', true];
+
+        yield 'the Czech Republic, month 21' => ['CZ8021150016', true];
+
+        yield 'the Czech Republic, month 32' => ['CZ8032150016', true];
+
+        yield 'the Czech Republic, month 51' => ['CZ8051150019', true];
+
+        yield 'the Czech Republic, month 62' => ['CZ8062150019', true];
+
+        yield 'the Czech Republic, month 71' => ['CZ8071150010', true];
+
+        yield 'the Czech Republic, month 82' => ['CZ8082150010', true];
+
+        yield 'Bulgaria, February 29 of 2000' => ['BG0042290000', true];
+
+        yield 'Bulgaria, February 29 of 1900' => ['BG0002290001', false];
+
+        yield 'Bulgaria, February 29 of 1800' => ['BG0022290006', false];
+
+        yield 'Bulgaria, a citizen, month 62' => ['BG8062290000', false];
+
+        yield 'the Czech Republic, February 29 of 2000' => ['CZ0002290013', true];
+
+        yield 'the Czech Republic, February 29 of 1900' => ['CZ000229123', false];
+
+        yield 'the Czech Republic, month 42' => ['CZ8042290014', false];
+
+        yield 'the Czech Republic, month 92' => ['CZ8092290019', false];
+
+        yield 'Latvia, February 29 of 2000' => ['LV29020020012', true];
+
+        yield 'Latvia, February 29 of 1904' => ['LV29020410012', true];
+
+        yield 'Latvia, February 29 of 1905' => ['LV29020510012', false];
+
+        yield 'Latvia, February 29 of 1900' => ['LV29020010012', false];
+
+        yield 'Latvia, February 29 of 1800' => ['LV29020000012', false];
     }
 
     public function testMessages(): void
